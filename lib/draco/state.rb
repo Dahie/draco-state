@@ -68,6 +68,7 @@ module Draco
         return component unless options.include?(component.class)
         state_change = state_change_component
         raise Draco::State::StateNotSetError, "removing #{component.inspect} would leave this entity in an invalid state" unless state_change && state_change.from == component
+        component
       end
 
       private
